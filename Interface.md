@@ -10,7 +10,7 @@ Otherwise, you can connect using `{{baseUrl}}/swagger/`
 
 
 ## Postman
-You can use Postman to interact with the API. 
+You can use Postman to interact with the REST API. 
 
 ![Postman](images/postman.png)
 
