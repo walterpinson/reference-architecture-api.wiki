@@ -18,8 +18,8 @@ Follow the steps below in order to install and configure Postman for use with th
 
 | Step | Description | Further Instructions
 | :---: | :--- | :---
-| 1 | First you must install Postman. | https://www.getpostman.com/apps
-| 2 | Import custom collections and environments.  You will want to import all of the files locate in the repository's /postman folder. |https://www.getpostman.com/docs/postman/collections/data_formats
+| 1 | First you must install Postman. | [Install Postman](https://www.getpostman.com/apps)
+| 2 | Import custom collections and environments.  You will want to import all of the files locate in the repository's /postman folder. |[Import Collections](https://www.getpostman.com/docs/postman/collections/data_formats)
 
 
 ## Interface
