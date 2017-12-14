@@ -1,4 +1,4 @@
-# Interface Defnition
+# Interface Definition
 
 ## Routes
 ### /api/v1/categories
