@@ -7,7 +7,7 @@ Otherwise, you can connect using `{{baseUrl}}/swagger/`
 
 ![Swagger](images/swagger.png)
 
-Once the Swagger page is loaded, you will see of listing of all available operations for each REST API endpoint. The user interface gives you the opportunity to itneract with and execute each opeation.
+Once the Swagger page is loaded, you will see of listing of all available operations for each REST API endpoint. The user interface gives you the opportunity to interact with and execute each opeation.
 
 ## Postman
 You can use Postman to interact with the REST API. 
