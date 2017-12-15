@@ -49,15 +49,15 @@ The .Net Core solution file, `reference-architecture-api.sln` includes both appl
 #### Unit Tests
 | Project Name | Description
 | :--- | :---
-| Test.Unit.Core | 
-| Test.Unit.Infrastructure.Server |
-| Test.Unit.Infrastructure.WebApi |
-| Test.Unit.Infrastructure.Data.MongoDb |
+| Test.Unit.Core | Contains unit test harnesses for the Core project
+| Test.Unit.Infrastructure.Server | Contains unit test harnesses for the Infrastructure.Server project
+| Test.Unit.Infrastructure.WebApi | Contains unit test harnesses for the Infrastructure.WebApi project
+| Test.Unit.Infrastructure.Data.MongoDb | Contains unit test harnesses for the Infrastructure.Data.MongoDb project
 
 #### Integration Tests
 | Project Name | Description
 | :--- | :---
-| Test.Integration.Infrastructure.Data.MongoDb | 
+| Test.Integration.Infrastructure.Data.MongoDb | Contains integration test harnesses for the Infrastructure.Data.MongoDb project
 
 ## Namespaces
 
