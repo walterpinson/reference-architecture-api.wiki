@@ -46,6 +46,20 @@ The .Net Core solution file, `reference-architecture-api.sln` includes both appl
 
 ### Folder: /test
 
+#### Unit Tests
+| Project Name | Description
+| :--- | :---
+| Test.Unit.Core | 
+| Test.Unit.Infrastructure.Server |
+| Test.Unit.Infrastructure.WebApi |
+| Test.Unit.Infrastructure.Data.MongoDb |
+| Test.Integration.Infrastructure.Data.MongoDb | 
+
+#### Integration Tests
+| Project Name | Description
+| :--- | :---
+| Test.Integration.Infrastructure.Data.MongoDb | 
+
 ## Namespaces
 
 ## Container Configuration
