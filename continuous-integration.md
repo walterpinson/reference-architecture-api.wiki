@@ -17,8 +17,20 @@ These jobs are chained together in four different workflows.
 1. build_test_deploy
 1. build_deploy
 
-## Build
+## Jobs
+### Build
+The build job is responsible for the following:
 
-## Test
+1. Check out the source code
+2. Build the solution
+3. Run the unit tests
+4. Publish the Infrastructure.WebApi application
+5. Store the publish assets and the integration test source code in temporary storage
 
-## Deploy to Docker Hub
+### Test
+
+
+### Deploy to Docker Hub
+
+
+## Workflows
