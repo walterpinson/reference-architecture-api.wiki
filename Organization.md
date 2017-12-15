@@ -31,11 +31,13 @@ One of the best ways to understand this reference architecture is to get familia
 ## Projects
 The .Net Core solution file, `reference-architecture-api.sln` includes both application source and test projects.  Additionally, there are some other projects that are not included in the solution but are included in the repository for demonstrative purposes.
 
+The project are organized and named in accordance with the Onion Architecture.
+
 ### Folder: /src
 
 | Project Name | Description
 | :--- | :---
-| Core | Contains the entirety of the domain model
+| Core | Contains the entirety of the domain model and has no dependencies on other projects.
 | Infrastructure.Server | Contains the implementation of the Core.Application
 | Infrastructure.WebApi | REST API client of the Infrastructure.Server application
 | Infrastructure.Data.MongoDb | Contains Core.Domain.Services repository implementations integrated with MongoDb
@@ -59,7 +61,21 @@ The .Net Core solution file, `reference-architecture-api.sln` includes both appl
 | :--- | :---
 | Test.Integration.Infrastructure.Data.MongoDb | Contains integration test harnesses for the Infrastructure.Data.MongoDb project
 
-## Namespaces
+## Core Namespaces
+
+The primary namespace is for this solution is **CompanyName.Notebook.NoteTaking**. This complies with the `<company-name>.<product-name>.<service-name>` format. Lower-level namespaces conform to the onion architecture and can be married up to the .Net projects.
+
+- CompanyName.Notebook.NoteTaking.Core
+- CompanyName.Notebook.NoteTaking.Core.Domain
+- CompanyName.Notebook.NoteTaking.Core.Domain.Models
+- CompanyName.Notebook.NoteTaking.Core.Domain.Factories
+- CompanyName.Notebook.NoteTaking.Core.Domain.Services
+- CompanyName.Notebook.NoteTaking.Core.Domain.Services.Impl
+- CompanyName.Notebook.NoteTaking.Core.Application.Messages
+- CompanyName.Notebook.NoteTaking.Core.Application.Services
+- CompanyName.Notebook.NoteTaking.Core.Application.Exceptions
+
+All of these namespaces are pretty self-explanatory from an Onion / DDD perspective.  `CompanyName.Notebook.NoteTaking.Core.Domain.Services.Impl` is worthy of additional explaination.  This namespace includes Domain Service implementation classes that have no dependencies on external infrastructure.  They are POCO domain service implementation classes.
 
 ## Container Configuration
 
