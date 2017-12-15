@@ -31,7 +31,7 @@ One of the best ways to understand this reference architecture is to get familia
 ## Projects
 The .Net Core solution file, `reference-architecture-api.sln` includes both application source and test projects.  Additionally, there are some other projects that are not included in the solution but are included in the repository for demonstrative purposes.
 
-### ./src
+### Folder: /src
 
 | Project Name | Description
 | :--- | :---
@@ -44,7 +44,7 @@ The .Net Core solution file, `reference-architecture-api.sln` includes both appl
 | Infrastructure.Notifications.Smtp | Contains Core.Domain.Services notification service implementation integrated with SMTP
 | Infrastructure.Notifications.Sms | Contains Core.Domain.Services notification service implementation integrated with Sms
 
-### ./test
+### Folder: /test
 
 ## Namespaces
 
