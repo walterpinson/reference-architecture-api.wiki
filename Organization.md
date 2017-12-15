@@ -76,9 +76,3 @@ The primary namespace is for this solution is **CompanyName.Notebook.NoteTaking*
 - CompanyName.Notebook.NoteTaking.Core.Application.Exceptions
 
 All of these namespaces are pretty self-explanatory from an Onion / DDD perspective.  `CompanyName.Notebook.NoteTaking.Core.Domain.Services.Impl` is worthy of additional explaination.  This namespace includes Domain Service implementation classes that have no dependencies on external infrastructure.  They are POCO domain service implementation classes.
-
-## Container Configuration
-
-## Build Scripts
-
-## .Net Solution
