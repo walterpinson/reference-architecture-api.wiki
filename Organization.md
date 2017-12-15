@@ -29,6 +29,22 @@ One of the best ways to understand this reference architecture is to get familia
 | `./README.md` | Instructions to setup, build, and run the Reference Architecture API
 
 ## Projects
+The .Net Core solution file, `reference-architecture-api.sln` includes both application source and test projects.  Additionally, there are some other projects that are not included in the solution but are included in the repository for demonstrative purposes.
+
+### ./src
+
+| Project Name | Description
+| :--- | :---
+| Core | Contains the entirety of the domain model
+| Infrastructure.Server | Contains the implementation of the Core.Application
+| Infrastructure.WebApi | REST API client of the Infrastructure.Server application
+| Infrastructure.Data.MongoDb | Contains Core.Domain.Services repository implementations integrated with MongoDb
+| Infrastructure.Data.Sql | Contains Core.Domain.Services repository implementations integrated with Sql Server
+| Infrastructure.Notifications.SendGrid | Contains Core.Domain.Services notification service implementation integrated with SendGrid
+| Infrastructure.Notifications.Smtp | Contains Core.Domain.Services notification service implementation integrated with SMTP
+| Infrastructure.Notifications.Sms | Contains Core.Domain.Services notification service implementation integrated with Sms
+
+### ./test
 
 ## Namespaces
 
