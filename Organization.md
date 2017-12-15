@@ -53,7 +53,6 @@ The .Net Core solution file, `reference-architecture-api.sln` includes both appl
 | Test.Unit.Infrastructure.Server |
 | Test.Unit.Infrastructure.WebApi |
 | Test.Unit.Infrastructure.Data.MongoDb |
-| Test.Integration.Infrastructure.Data.MongoDb | 
 
 #### Integration Tests
 | Project Name | Description
