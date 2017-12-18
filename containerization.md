@@ -24,7 +24,7 @@ Prior to running a docker container, we must first build a docker image.
 
 This is a simple build.  The Dockerfile assumes that the application has already been built and published into the `./publish` folder.
 
-```
+```Dockerfile
 FROM microsoft/aspnetcore:2.0
 WORKDIR /app
 COPY ./publish .
