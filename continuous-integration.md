@@ -4,6 +4,8 @@ The reference architecture uses CircleCI for continuous integration and in suppo
 
 ## CircleCI Workflow
 
+![CircleCI](images/ci.workflow.png)
+
 The CircleCI workflow feature allows us to create several jobs and chain them together in different configurations.  There are three jobs defined in this CircleCI configuration file.
 
 1. build
@@ -16,8 +18,6 @@ These jobs are chained together in four different workflows.
 1. build_test
 1. build_test_deploy
 1. build_deploy
-
-![CircleCI](images/ci.workflow.png)
 
 ## Jobs
 ### Build (build)
