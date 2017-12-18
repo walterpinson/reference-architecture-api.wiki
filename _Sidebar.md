@@ -19,5 +19,5 @@
 * [Health](health)
 
 ## Testing Concerns
-* [Testing Best Practices](testing-best practices)
+* [Testing Best Practices](testing-best-practices)
 * [Unit Testing Business Logic](testing-business-logic)
