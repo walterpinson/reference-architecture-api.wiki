@@ -2,8 +2,6 @@
 
 ## Onion Architecture
 
-## Authentication
-
 ## Authorization
 
 ## Logging
