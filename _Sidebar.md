@@ -1,4 +1,4 @@
-# Repository Concerns
+# General Concerns
 
 * [Introduction](/walterpinson/reference-architecture-api/wiki)
 * [Interacting w/ the API](api-client-tools)
