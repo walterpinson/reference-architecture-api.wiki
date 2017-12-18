@@ -10,8 +10,10 @@
 
 # API Design Concerns
 * [Onion Architecture](onion-architecture-ddd)
+* [Application Server](application-server)
+* [Repository Pattern](repository-pattern)
+* [Exception Handling](exception-handling)
 * [Authorization](authorization)
+* [Input Validation](input-validation)
 * [Logging](logging)
 * [Health](health)
-* [Input Validation](input-validation)
-* [Exception Handling](exception-handling)
