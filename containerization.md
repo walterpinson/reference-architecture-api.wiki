@@ -10,6 +10,21 @@ The repository includes three (3) Docker configuration files that, collectively,
 | `./docker-compose.yml` | Instructions to build a docker service
 
 ## Build the Image
+Prior to running a docker container, we must first build a docker image.
 
+This is a simple build.  The Docker file assumes that the application has already been built and published into the `./publish` folder.
+
+```
+FROM microsoft/aspnetcore:2.0
+WORKDIR /app
+COPY ./publish .
+ENTRYPOINT ["dotnet", "Infrastructure.WebApi.dll"]
+```
+
+The following command builds the image.
+
+```bash
+docker build -t walterpinson/reference-architecture-api .
+```
 
 ## Build and Run the Service
