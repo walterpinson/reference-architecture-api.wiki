@@ -17,6 +17,8 @@ These jobs are chained together in four different workflows.
 1. build_test_deploy
 1. build_deploy
 
+![CircleCI](images/ci.workflow.png)
+
 ## Jobs
 ### Build (build)
 This is the fundamental build job.  It is somewhat of a misnomer in that it doesn't just build the source code.  It also runs the unit tests.  There are no jobs that build the source code without, at least, running the unit tests.
