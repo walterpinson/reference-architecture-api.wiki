@@ -14,11 +14,11 @@ There are two approaches to running the Reference Architecture API.
 2. Run the Reference Architecture API as a single docker image, with dependencies running on the local machine or other hosted environments.
 
 ## Run the Reference Architecture API as a Docker Service
-
-## Run the Reference Architecture API as Single Docker Image
 ### Build and Run the Reference Architecture API Service
 
 
+
+## Run the Reference Architecture API as Single Docker Image
 ### Build the API Image
 Prior to running a docker container, we must first build a docker image.
 
