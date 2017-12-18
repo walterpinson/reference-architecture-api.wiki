@@ -15,7 +15,20 @@ There are two approaches to running the Reference Architecture API.
 
 ## Run the Reference Architecture API as a Docker Service
 ### Build and Run the Reference Architecture API Service
+Running the Reference Architecture as a Docker Service requires Docker Compose and the `./docker-compose.yml` configuration file.
 
+### Configure the Service
+The `./docker-compose.yml` configuration file defines one network
+- dbnet
+
+and two services
+- notetaking
+- mongodb
+
+The `notetaking` service is configured to be available on port 5002 and be dependent on the availability of the `mongodb` service.  The `mongodb` service makes itself available on on port 27017, for administrative purposes.  
+Each of the two services is configured to use the same network, `dbnet`.  NOTE: The MongoDb port would likely not be publicly exposed in a production scenario.  The `notetaking` service and the `mongodb` service are both configured to communicate with one another via the `dbnet` network.
+
+### Run the Service
 
 
 ## Run the Reference Architecture API as Single Docker Image
@@ -39,8 +52,8 @@ docker build -t walterpinson/reference-architecture-api .
 
 Alternatively, the `./sh/build_image.sh` script can be run to achieve the same result.
 
-### Build and Run the API Container
-The following command can be used to build and run the docker container.  This command assumes certain dependencies are in place and running in the local environment, such as MongoDB.
+### Run the API Container
+The following command can be used to run the docker container.  This command assumes certain dependencies are in place and running in the local environment, such as a MongoDB server.
 
 ```bash
 docker run  -itd -p 5001:80 \
