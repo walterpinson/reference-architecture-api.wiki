@@ -35,11 +35,18 @@ docker-compose up
 ```
 
 This should produce output similar to the following:
+
 ![docker compose](images/docker-compose-up.png)
 
 The command builds the following docker images and then runs them as a service.
 
 ![docker images](images/docker-compose-results.png)
+
+When the command has completed, you can confirm that the service is running by issuing the following command:
+
+```bash
+curl http://{{docker-machine-ip}}:5002/ping
+```
 
 ## Run the Reference Architecture API as Single Docker Image
 ### Build the API Image
