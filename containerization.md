@@ -28,7 +28,18 @@ and two services
 The `notetaking` service is configured to be available on port 5002 and be dependent on the availability of the `mongodb` service.  The `mongodb` service makes itself available on on port 27017, for administrative purposes.  Each of the two services is configured to use the same network, `dbnet`.  *(NOTE: The MongoDb port would likely not be publicly exposed in a production scenario.)*  The `notetaking` service and the `mongodb` service are both configured to communicate with one another via the `dbnet` network.
 
 ### Run the Service
+Issue the following command, from the repository root, to run the service.
 
+```bash
+docker-compose up
+```
+
+This should produce output similar to the following:
+![docker compose](images/docker-compose-up.png)
+
+The command builds the following docker images and then runs them as a service.
+
+![docker images](images/docker-compose-results.png)
 
 ## Run the Reference Architecture API as Single Docker Image
 ### Build the API Image
