@@ -9,10 +9,10 @@ The repository includes three (3) Docker configuration files that, collectively,
 | `./Dockerfile` | Instructions to build docker image
 | `./docker-compose.yml` | Instructions to build a docker service
 
-## Build the Image
+## Build the API Image
 Prior to running a docker container, we must first build a docker image.
 
-This is a simple build.  The Docker file assumes that the application has already been built and published into the `./publish` folder.
+This is a simple build.  The Dockerfile assumes that the application has already been built and published into the `./publish` folder.
 
 ```
 FROM microsoft/aspnetcore:2.0
@@ -27,4 +27,19 @@ The following command builds the image.
 docker build -t walterpinson/reference-architecture-api .
 ```
 
-## Build and Run the Service
+Alternatively, the `./sh/build_image.sh` script can be run to achieve the same result.
+
+## Build and Run the API Container
+The following command can be used to build and run the docker container.  This command assumes certain dependencies are in place and running in the local environment, such as MongoDB.
+
+```bash
+docker run  -itd -p 5001:80 \
+-e ASPNETCORE_ENVIRONMENT \
+-e NoteTaker__NotificationService__SendGrid__ApiKey \
+-e ConnectionStrings__NoteTakingService \
+--name refarch_api walterpinson/reference-architecture-api
+```
+
+Alternatively, the `./sh/build_container.sh` bash script can be run to achieve the same result.
+
+## Build and Run the Reference Architecture API Service
