@@ -1,12 +1,37 @@
 # Implementing DDD in Onion Core
 
 ## Overview 
-The reference architecture uses a contrived Notebook application to present its case.  Hopefully, a simple notebook is a concept which is easily understand by the vast majority of people who find themselves reading this document. The domain modeling exercises seek to model a notebook.
+The reference architecture uses a contrived Notebook application to present a number of concepts and best practices.  The use case scenarious for a notebook are widely understood; which is why it was chosen.
 
-Starting from the inside out...
+This document describes the Notebook domain model, and how it is codified and organized in the Core project of this Onion Architecture implementation.
 
 ## Core Project Structure
 
+In the Onion Architecture, the Domain Model is the first citizen.  It has primacy and sits at the core of the design.  All other aspects of the application are either directly or indirectly dependent upon it.  The Application exposes Domain behavior to the outside world and it exists in the next layer outside the domain. This reference architecture combines the Domain and the Application into a single .Net project / DLL named Core.  This is reflected in the Core project folder structure and the Core project namespaces.
+
+### Folder Structure
+- ./src/Core/Domain
+- ./src/Core/Application
+
+### Namespaces
+- CompanyName.Notebook.NoteTaking.Core.Domain
+- CompanyName.Notebook.NoteTaking.Core.Application
+
 ## Core Dependencies
+The Core project has no dependencies.  It is not dependent on any other projects in the solution.  And it is not dependent on any NuGet packages or 3rd-party DLLs.  In fact if project dependencies are introduced at any point in time, that is a clear sign that something has gone terribly wrong.
+
+The Core project file is clean.
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp2.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>
+```
 
 ## Core.Domain
+
+## Core.Application
