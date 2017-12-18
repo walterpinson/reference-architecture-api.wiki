@@ -25,8 +25,7 @@ and two services
 - notetaking
 - mongodb
 
-The `notetaking` service is configured to be available on port 5002 and be dependent on the availability of the `mongodb` service.  The `mongodb` service makes itself available on on port 27017, for administrative purposes.  
-Each of the two services is configured to use the same network, `dbnet`.  NOTE: The MongoDb port would likely not be publicly exposed in a production scenario.  The `notetaking` service and the `mongodb` service are both configured to communicate with one another via the `dbnet` network.
+The `notetaking` service is configured to be available on port 5002 and be dependent on the availability of the `mongodb` service.  The `mongodb` service makes itself available on on port 27017, for administrative purposes.  Each of the two services is configured to use the same network, `dbnet`.  NOTE: The MongoDb port would likely not be publicly exposed in a production scenario.  The `notetaking` service and the `mongodb` service are both configured to communicate with one another via the `dbnet` network.
 
 ### Run the Service
 
