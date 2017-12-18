@@ -10,15 +10,15 @@ This document describes the Notebook domain model, and how it is codified and or
 In the Onion Architecture, the Domain Model is the first citizen.  It has primacy and sits at the core of the design.  All other aspects of the application are either directly or indirectly dependent upon it.  The Application exposes Domain behavior to the outside world and it exists in the next layer outside the domain. This reference architecture combines the Domain and the Application into a single .Net project / DLL named Core.  This is reflected in the Core project folder structure and the Core project namespaces.
 
 ### Folder Structure
-- ./src/Core/Domain
-- ./src/Core/Application
+- `./src/Core/Domain`
+- `./src/Core/Application`
 
 ### Namespaces
-- CompanyName.Notebook.NoteTaking.Core.Domain
-- CompanyName.Notebook.NoteTaking.Core.Application
+- `CompanyName.Notebook.NoteTaking.Core.Domain`
+- `CompanyName.Notebook.NoteTaking.Core.Application`
 
 ## Core Dependencies
-The Core project has no dependencies.  It is not dependent on any other projects in the solution.  And it is not dependent on any NuGet packages or 3rd-party DLLs.  In fact if project dependencies are introduced at any point in time, that is a clear sign that something has gone terribly wrong.
+The Core project has no dependencies.  It is not dependent on any other projects in the solution.  And it is not dependent on any NuGet packages or 3rd-party DLLs.  In fact, if project dependencies are introduced at any point in time, that is a clear sign that something has gone terribly wrong and must be corrected.
 
 The Core project file is clean.
 
@@ -33,5 +33,14 @@ The Core project file is clean.
 ```
 
 ## Core.Domain
+In this NoteTaking web service, there are exists the following entities:
+
+- Notes
+- Categories
+- Subscribers
+
+Notes only exist in the context of Categories.  Notes whose Category is not explicitly stated are placed in the default Category. Subscribers can subscribe to Categories in order to be notified when Category events are triggered.
+
+In this design, the Category is the aggregated root and it contains a collection of Notes and a collection of Subscribers.
 
 ## Core.Application
