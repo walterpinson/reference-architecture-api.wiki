@@ -9,9 +9,9 @@
 * [Continuous Integration](continuous-integration)
 
 # API Design Concerns
-* [Onion Architecture](design/onion-architecture-ddd)
-* [Authorization](design/authorization)
-* [Logging](design/logging)
-* [Health](design/health)
-* [Input Validation](design/input-validation)
-* [Exception Handling](design/exception-handling)
+* [Onion Architecture](onion-architecture-ddd)
+* [Authorization](authorization)
+* [Logging](logging)
+* [Health](health)
+* [Input Validation](input-validation)
+* [Exception Handling](exception-handling)
