@@ -41,6 +41,16 @@ In this NoteTaking web service, there are exists the following entities:
 
 Notes only exist in the context of Categories.  Notes whose Category is not explicitly stated are placed in the default Category. Subscribers can subscribe to Categories in order to be notified when Category events are triggered.
 
-In this design, the Category is the aggregated root and it contains a collection of Notes and a collection of Subscribers.
+In this design, the Category is the aggregated root and it contains a collection of Notes and a collection of Subscribers.  State changes the Category and the entities that it contains is only possible by executing Category behaviors as defined in ICategory. Only the Category aggregated root can manipulate the Note and Subscriber entities
+
+### Models
+Domain models and their interfaces are defined, here.
+
+### Factories
+Factory interfaces and their implementations are defined, here, for each domain model. This supports dependency injection and inversion of control.  It also supports TDD and general testability.
+
+All factory classes have a `Create()` method.  Most, also, have a `Build()` method.  The `Create()` methods gathers all of the requisite input and creates a brand new instance of an entity.  The `Build()` method is typically used when hydrating an entity from the database. It takes the flattened entity and combines with it the dependent services that the entity needs in order to perform its work.
+
+### Services
 
 ## Core.Application
