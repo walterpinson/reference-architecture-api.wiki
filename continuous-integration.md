@@ -1,6 +1,6 @@
 # Continuous Integration
 
-The reference architecture uses CircleCI for continuous integration and in support of continuous deploymnt.  The CircleCI configuration files are located in the repository at `./circleci/config.yml`.
+The reference architecture uses CircleCI for continuous integration and in support of continuous deployment.  The CircleCI configuration files are located in the repository at `./circleci/config.yml`.
 
 ## CircleCI Workflow
 
