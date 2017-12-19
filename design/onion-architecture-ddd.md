@@ -46,11 +46,26 @@ In this design, the Category is the aggregated root and it contains a collection
 ### Models
 Domain models and their interfaces are defined, here.
 
+The Note and Subscriber entities are extraordinarily simple entities.  Uncharacteristically, these entities don't have any behaviors. Their state is set via their constructors and should not change of the life of the object.  Technically, both could be made into Value Objects.  But the next iteration will likely give these objects added depth.
+
+Category is an aggegrated root.  It contains collections of Notes and Subscribers and it has several behaviors for altering its state.
+
 ### Factories
 Factory interfaces and their implementations are defined, here, for each domain model. This supports dependency injection and inversion of control.  It also supports TDD and general testability.
 
-All factory classes have a `Create()` method.  Most, also, have a `Build()` method.  The `Create()` methods gathers all of the requisite input and creates a brand new instance of an entity.  The `Build()` method is typically used when hydrating an entity from the database. It takes the flattened entity and combines with it the dependent services that the entity needs in order to perform its work.
+All factory classes have a `Create()` method.  Most, also, have a `Build()` method.  The `Create()` methods gathers all of the requisite input and creates a brand new instance of an entity.
+
+```c#
+        ICategory Build(
+            ICategory category,
+            INoteFactory noteFactory,
+            ISubscriberFactory subscriberFactory
+        );
+```
+
+The `Build()` method is typically used when hydrating an aggregated root from the database. It takes the flattened entity and combines with it the dependent services that the entity requires in order to perform its work.
 
 ### Services
+Domain services can either be services that the domain models use in order to perform their work or they can be services that act upon the domain models. In the case of the ICategoryRepository, the service acts upon the Category aggregagted root entity.  In the case of the INotificationService, the service is used by the Category aggregated root entity in order to perform its work.
 
 ## Core.Application
