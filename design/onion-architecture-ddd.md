@@ -69,3 +69,11 @@ The `Build()` method is typically used when hydrating an aggregated root from th
 Domain services can either be services that the domain models use in order to perform their work or they can be services that act upon the domain models. In the case of the ICategoryRepository, the service acts upon the Category aggregagted root entity.  In the case of the INotificationService, the service is used by the Category aggregated root entity in order to perform its work.
 
 ## Core.Application
+The Onion Application layer exposes functionality in the Domain layer to the outside world. In effect, it defines the Application Server.  In this case, there are two Application Services being exposed to the outside world
+
+| Application Service | Description
+| :--- | :---
+| INoteTaker | Defines note taking functionality
+| IRegistrar | Defines functionality that allows subscribers to subscribe and unsubscribe
+
+These services are supported by the Message and Exception types defined in Core.Application.Messages and Core.Application.Exceptions.  Messages are passed into and out of the Services while custom application exceptions are thrown when something goes wrong.
