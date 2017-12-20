@@ -4,41 +4,50 @@ Authorization takes place at two different levels in the API Reference Architect
 
 ## API Authorization
 
+### Authentication
+
+#### Startup.cs
 ```c#
-            // Add Authentication Support
-            var tokenValidationParameters = new TokenValidationParameters
-            {
-                NameClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"
-            };
-
-            string domain = $"https://{Configuration["NoteTaking:UserProfileService:Auth0:Domain"]}/";
-            services.AddAuthentication(options =>
-            {
-                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-
-            }).AddJwtBearer(options =>
-            {
-                options.Authority = domain;
-                options.Audience = Configuration["NoteTaking:UserProfileService:Auth0:ApiIdentifier"];
-                options.TokenValidationParameters = tokenValidationParameters;
-            });
-
-            services.AddAuthorization(options =>
-            {
-                options.AddPolicy("https://company.dev/notetaking/pingsecure", 
-                    policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/pingsecure", domain)));
-                options.AddPolicy("https://company.dev/notetaking/default", 
-                    policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/default", domain)));
-                options.AddPolicy("https://company.dev/notetaking/categories:read", 
-                    policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:read", domain)));
-                options.AddPolicy("https://company.dev/notetaking/categories:write", 
-                    policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:write", domain)));
-            });
+// Add Authentication Support
+var tokenValidationParameters = new TokenValidationParameters
+{
+    NameClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"
+};
 ```
 
 ```c#
+string domain = $"https://{Configuration["NoteTaking:UserProfileService:Auth0:Domain"]}/";
+services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+
+}).AddJwtBearer(options =>
+{
+    options.Authority = domain;
+    options.Audience = Configuration["NoteTaking:UserProfileService:Auth0:ApiIdentifier"];
+    options.TokenValidationParameters = tokenValidationParameters;
+});
+```
+
+#### Program.cs
+```c#
             app.UseAuthentication();
+```
+
+### Authorization
+```c#
+services.AddAuthorization(options =>
+{
+    options.AddPolicy("https://company.dev/notetaking/pingsecure", 
+        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/pingsecure", domain)));
+    options.AddPolicy("https://company.dev/notetaking/default", 
+        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/default", domain)));
+    options.AddPolicy("https://company.dev/notetaking/categories:read", 
+        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:read", domain)));
+    options.AddPolicy("https://company.dev/notetaking/categories:write", 
+        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:write", domain)));
+});
 ```
 
 ## Application Server Authorization
