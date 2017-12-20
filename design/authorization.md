@@ -41,7 +41,20 @@ app.UseAuthentication();
 ```
 
 ### Authorization
+#### HasScopeRequirements.cs
+HasScopeRequirement.cs is an AuthorizationHandler and we wire it via policy requirements in Program.cs  The constructor for HasScopeRequirements is below.  But the real work happens in the `HandleRequirementAsync` method.
+
+```c#
+    public HasScopeRequirement(string scope, string issuer)
+    {
+        this.scope = scope;
+        this.issuer = issuer;
+    }
+```
+
 #### Program.cs
+This is how scopes are made known to the .NET authorization middleware.  Once configured here, the policy identifiers can be used to limit access to controller actions via the Authorization attribute.
+
 ```c#
 services.AddAuthorization(options =>
 {
