@@ -32,21 +32,30 @@ services.AddAuthentication(options =>
 
 #### Program.cs
 ```c#
-            app.UseAuthentication();
+app.UseAuthentication();
 ```
 
 ### Authorization
+#### Program.cs
 ```c#
 services.AddAuthorization(options =>
 {
     options.AddPolicy("https://company.dev/notetaking/pingsecure", 
-        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/pingsecure", domain)));
+        policy => policy
+                    .Requirements
+                    .Add(new HasScopeRequirement("https://company.dev/notetaking/pingsecure", domain)));
     options.AddPolicy("https://company.dev/notetaking/default", 
-        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/default", domain)));
+        policy => policy
+                    .Requirements
+                    .Add(new HasScopeRequirement("https://company.dev/notetaking/default", domain)));
     options.AddPolicy("https://company.dev/notetaking/categories:read", 
-        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:read", domain)));
+        policy => policy
+                    .Requirements
+                    .Add(new HasScopeRequirement("https://company.dev/notetaking/categories:read", domain)));
     options.AddPolicy("https://company.dev/notetaking/categories:write", 
-        policy => policy.Requirements.Add(new HasScopeRequirement("https://company.dev/notetaking/categories:write", domain)));
+        policy => policy
+                    .Requirements
+                    .Add(new HasScopeRequirement("https://company.dev/notetaking/categories:write", domain)));
 });
 ```
 
