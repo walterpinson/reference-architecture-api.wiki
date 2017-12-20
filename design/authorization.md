@@ -7,6 +7,8 @@ Authorization takes place at two different levels in the API Reference Architect
 ### Authentication
 
 #### Startup.cs
+Configure the JWT bearer authentication middleware inside Startup.cs.  First, tell the JWT bearer authentication middleware which JWT claim will contain the user identifier that should be mapped to the HttpContext User Identity. 
+
 ```c#
 // Add Authentication Support
 var tokenValidationParameters = new TokenValidationParameters
@@ -14,6 +16,8 @@ var tokenValidationParameters = new TokenValidationParameters
     NameClaimType = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier"
 };
 ```
+
+Configure the authentication middleware so that it uses the JwtBearer defaults.  But configure the JwtBearer middleware with the details from the authorization service that will be supplying the bearer tokens.  This will enable to middleware to validate the tokens and peroform the necessary mappings.
 
 ```c#
 string domain = $"https://{Configuration["NoteTaking:UserProfileService:Auth0:Domain"]}/";
@@ -31,6 +35,7 @@ services.AddAuthentication(options =>
 ```
 
 #### Program.cs
+Wire up the authentication middleware via the app builder.
 ```c#
 app.UseAuthentication();
 ```
