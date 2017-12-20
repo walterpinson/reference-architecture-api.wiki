@@ -3,6 +3,7 @@
 Authorization takes place at two different levels in the API Reference Architecture.  The first authorization checks take place in the REST API implmentation of the Infrastructure.WebApi layer. The second authorization checks take place in the application server implementation in the Infrastructure.Server layer.
 
 ## API Authorization
+The API layer is concerned with  obtaining the user's identity, as well as scopes granted to the user, from a verified authorization server. The scopes will be used to determine whether or not the user is authorized to make calls to specific API endpoints.
 
 ### Authentication
 
@@ -78,3 +79,4 @@ services.AddAuthorization(options =>
 ```
 
 ## Application Server Authorization
+The Application Server layer is concerned with determining whether or not the identified user is authorized to view or manipulate the data that is being requested. The user's permissions will be queried from an application-specific source and those permissions will be used to determine whether or not the current request will be granted or denied.
